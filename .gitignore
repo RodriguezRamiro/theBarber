@@ -1,0 +1,25 @@
+
+# Dependencies
+node_modules/
+studio/node_modules/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+studio/dist/
+
+# Sanity runtime
+studio/.sanity/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo
