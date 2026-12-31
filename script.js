@@ -37,7 +37,7 @@ try{
   const response = await fetch(url);
 
   if (!response.ok){
-    thorw new Error(
+    throw new Error(
       `Sanity API returned status ${response.status}`
     );
   }
@@ -45,7 +45,7 @@ try{
   const result = await response.json();
 
   console.log("Sanity connection successful.");
-  console.log("Published docuemnts:" result.result);
+  console.log("Published docuemnts:", result.result);
 
   return result.result;
 
