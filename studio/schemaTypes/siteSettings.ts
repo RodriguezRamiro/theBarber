@@ -54,7 +54,7 @@ export const siteSettings = defineType({
             title: 'Social Media Links',
             type: 'array',
             of: [
-                defineArrayMemeber({
+                defineArrayMember({
                     type: 'object',
                     fields: [
                         defineField({
