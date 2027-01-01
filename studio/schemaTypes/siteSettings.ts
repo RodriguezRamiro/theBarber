@@ -5,7 +5,7 @@ export const siteSettings = defineType({
     title: 'Site Settings',
     type: 'document',
 
-    fileds: [
+    fields: [
         defineField({
             name: 'bussinessName',
             title: 'Business Name',
@@ -33,6 +33,12 @@ export const siteSettings = defineType({
         defineField({
             name: 'phone',
             title: 'Phone Number',
+            type: 'string',
+        }),
+
+        defineField({
+            name: 'email',
+            title: 'Business Email',
             type: 'string',
         }),
 
