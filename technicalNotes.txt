@@ -43,3 +43,14 @@ Created by the barber when approving a submission.
 - Featured and display order
 No email or phone number is copied into this document.
 
+
+Vercel automatically recognizes functions placed inside the root-level api directory. This means we don't need to introduce Express, Next.js, or another frontend framework.
+
+The responsibilities would be:
+- index.html: Client testimonial form.
+- script.js: Form interaction and submission feedback.
+- api/testimonials.js: Validates submissions and securely communicates with Sanity.
+- studio/schemaTypes/testimonialSubmission.ts: Defines the incoming submission structure.
+- studio/schemaTypes/testimonial.ts: Defines publicly approved testimonials.
+
+The Vercel function will handle validation and create authenticated Sanity drafts. The public website will never receive the Sanity write token.
