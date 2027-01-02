@@ -1,6 +1,6 @@
 import {defineType, defineField} from 'sanity'
 
-export const galleryItems = defineType({
+export const galleryItem = defineType({
     name: 'galleryItems',
     title: 'Gallery',
     type: 'document',
