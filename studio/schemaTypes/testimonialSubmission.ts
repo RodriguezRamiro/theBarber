@@ -23,7 +23,7 @@ export const testimonialSubmission = defineType({
     defineField({
         name: 'quote',
         title: 'Client Feedback',
-        type: 'txt',
+        type: 'text',
         rows: 4,
         description: 'Optional written feedback.',
     }),
@@ -38,27 +38,27 @@ export const testimonialSubmission = defineType({
 
     defineField({
         name: 'phone',
-        title: 'PhoneNUmber',
-        Type: 'string',
+        title: 'Phone Number',
+        type: 'string',
         description: 'Optional. Used for Follow up.',
     }),
 
     defineField({
         name: 'submittedAt',
         title: 'Submission Date',
-        type: 'dateTime',
+        type: 'datetime',
         readOnly: true,
     }),
 ],
 
 preview: {
     select: {
-        titel: 'clientNAme',
+        titel: 'clientName',
         rating: 'rating',
         submittedAt: 'submittedAt',
     },
 
-    prapare({title, rating, submittedAt}) {
+    prepare({title, rating, submittedAt}) {
         return {
             title: title || 'Anonymous Client',
             subtitle: `${rating || 'No'} / 5 stars · ${
