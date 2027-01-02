@@ -1,14 +1,14 @@
-import {defineType, defineField} from 'sanity'
+import {defineType, defineField} from 'sanity';
 
 export const homePage = defineType({
 
-    home: 'homePage',
+    name: 'homePage',
     title: 'Homepage',
     type: 'document',
 
     fields: [
-        // Hero  Section
 
+        // Hero  Section
         defineField({
             name: 'hero',
             title: 'Hero Section',
@@ -43,17 +43,7 @@ export const homePage = defineType({
                 }),
 
                 defineField({
-                    name: 'image',
-                    title: 'Hero Image',
-                    type: 'image',
-                    options: {
-                        hotspot: true,
-                    },
-
-                }),
-
-                defineField({
-                    name: 'bookingLAbel',
+                    name: 'bookingLabel',
                     title: 'Booking Button Label',
                     type: 'string',
                 }),
@@ -84,15 +74,15 @@ export const homePage = defineType({
                 }),
                 defineField({
                     name: 'image',
-                    title: 'About image',
+                    title: 'About Image',
                     type: 'image',
                     options: {
                         hotspot: true,
                     },
                 }),
                 defineField({
-                    name: 'bookingLAbel',
-                    title: 'Booking Button LAbel',
+                    name: 'bookingLabel',
+                    title: 'Booking Button Label',
                     type: 'string',
                 }),
             ],
@@ -103,7 +93,7 @@ export const homePage = defineType({
             name: 'servicesSection',
             title: 'Serices Section',
             type: 'object',
-            field: [
+            fields: [
                 defineField({
                     name: 'eyebrow',
                     title: 'Eyebrow',
@@ -152,7 +142,7 @@ export const homePage = defineType({
 defineField({
     name: 'testimonialsSection',
     title: 'Testimonial Section',
-    type: ' object',
+    type: 'object',
     fields: [
         defineField({
             name: 'eyebrow',
@@ -196,7 +186,7 @@ defineField({
 preview: {
     prepare() {
         return {
-            title: 'Homapage',
+            title: 'Homepage',
             subtitle: 'Homapage content and sections',
         }
     },
