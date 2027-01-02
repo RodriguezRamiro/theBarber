@@ -28,7 +28,8 @@ export const testimonial = defineType({
         }),
 
         defineField({
-            name: 'Featured Testimonial',
+            name: 'featured',
+            title: 'Featured Testimonial',
             type: 'boolean',
             initialValue: false,
             description: 'Highlight this testimonila on the website.',
