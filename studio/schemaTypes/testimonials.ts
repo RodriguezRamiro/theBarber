@@ -1,8 +1,9 @@
+
 import {defineType, defineField} from 'sanity'
 
 export const testimonial = defineType({
     name: 'testimonial',
-    title: 'Testimonials',
+    title: 'Published Testimonials',
     type: 'document',
 
     fields: [
@@ -10,21 +11,39 @@ export const testimonial = defineType({
             name: 'clientName',
             title: 'Client Name',
             type: 'string',
-            validatoin: (Rule) => Rule.required(),
-        }),
-
-        defineField({
-            name: 'quote',
-            title: 'Testimonial',
-            type: 'text',
-            rows: 4,
             validation: (Rule) => Rule.required(),
         }),
 
         defineField({
+            name: 'rating',
+            title: 'Client Rating',
+            type: 'number',
+            validation: (Rule) =>
+                Rule.required().integer().min(1).max(5),
+            description: 'Original rating submitted by the client.',
+        }),
+
+        defineField({
+            name: 'quote',
+            title: 'Client Feedback',
+            type: 'text',
+            rows: 4,
+            description: 'The client’s original written feedback. Optional.',
+        }),
+
+        defineField({
+            name: 'barberReply',
+            title: 'Barber Response',
+            type: 'text',
+            rows: 4,
+            description: 'Optional public response from the barber.',
+        }),
+
+        defineField({
             name: 'date',
-            title: 'Date Received',
+            title: 'Publication Date',
             type: 'date',
+            initialValue: () => new Date().toISOString().slice(0, 10),
         }),
 
         defineField({
@@ -32,7 +51,7 @@ export const testimonial = defineType({
             title: 'Featured Testimonial',
             type: 'boolean',
             initialValue: false,
-            description: 'Highlight this testimonila on the website.',
+            description: 'Highlight this testimonial on the website.',
         }),
 
         defineField({
@@ -40,22 +59,22 @@ export const testimonial = defineType({
             title: 'Display Order',
             type: 'number',
             initialValue: 0,
-            description: 'Lower numbers appear First.'
+            description: 'Lower numbers appear first.',
         }),
     ],
 
     preview: {
         select: {
             title: 'clientName',
-            subtitle: 'quote',
+            subtitle: 'rating',
         },
         prepare({title, subtitle}) {
             return {
                 title: title || 'Unnamed Client',
                 subtitle: subtitle
-                    ? `${subtitle.slice(0, 60)}${subtitle.length > 60 ? '...' : ''}`
-                    : 'No testimonial provided',
+                    ? `${subtitle}/5 stars`
+                    : 'No rating provided',
             }
-            },
         },
+    },
 })
