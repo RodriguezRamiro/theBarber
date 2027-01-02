@@ -18,7 +18,7 @@ export const testimonial = defineType({
             title: 'Testimonial',
             type: 'text',
             rows: 4,
-            validatoin: (Rule) => Rule.required(),
+            validation: (Rule) => Rule.required(),
         }),
 
         defineField({

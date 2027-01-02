@@ -1,0 +1,45 @@
+01-02-2026
+
+Schema Types:
+siteSettings,
+homePage,
+galleryItem,
+testimonial,
+
+Testimonial schema provides client submits feed back
+A Serverless function vlaidates it and creates sanity draft
+using a private write token.
+Barber Reviewes the SUbmission in Studio
+If approved, the barber creates the corresponding public
+testimonial
+The barber can write a REsponse
+The public website displays the approved Testimonial.
+
+Original Submission ramains unpublished. maintaing client contact
+information details concealed. Sanity suppourts authenticated draft acess
+and sirver-side writes.
+
+Desing Direction:
+Two testimonial document Types;
+1. Testimonial Submission
+Private draft
+Created automatically when a client submits the form.
+- Client name
+- Rating
+- Optional written feedback
+- Optional email
+- Optional phone
+- Submission date
+The barber reviews this in Sanity Studio. It is never published
+
+2. Published Testimonial
+Public
+Created by the barber when approving a submission.
+- Client display name
+- Rating
+- Written feedback
+- Barber response
+- Publication date
+- Featured and display order
+No email or phone number is copied into this document.
+
