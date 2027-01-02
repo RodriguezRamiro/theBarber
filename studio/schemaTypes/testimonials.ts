@@ -1,4 +1,4 @@
-import {defineType, defineFields} from 'sanity'
+import {defineType, defineField} from 'sanity'
 
 export const testimonial = defineType({
     name: 'testimonial',
@@ -6,14 +6,14 @@ export const testimonial = defineType({
     type: 'document',
 
     fields: [
-        defineFields({
+        defineField({
             name: 'clientName',
             title: 'Client Name',
             type: 'string',
             validatoin: (Rule) => Rule.required(),
         }),
 
-        defineFields({
+        defineField({
             name: 'quote',
             title: 'Testimonial',
             type: 'text',
@@ -21,20 +21,20 @@ export const testimonial = defineType({
             validatoin: (Rule) => Rule.required(),
         }),
 
-        defineFields({
+        defineField({
             name: 'date',
             title: 'Date Received',
             type: 'date',
         }),
 
-        defineFields({
+        defineField({
             name: 'Featured Testimonial',
             type: 'boolean',
             initialValue: false,
             description: 'Highlight this testimonila on the website.',
         }),
 
-        defineFields({
+        defineField({
             name: 'displayOrder',
             title: 'Display Order',
             type: 'number',
